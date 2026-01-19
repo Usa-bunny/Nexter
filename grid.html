@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    /* 
+    // Method 1 : line number (using number for grid line)
+    .container {
+        width: 1000px;
+        margin: 30px auto;
+
+        display: grid;
+        grid-template-rows: 100px 200px 400px 100px;
+        grid-template-columns: repeat(3, 1fr) 200px;
+        grid-gap: 30px;
+    }
+
+    .p {
+        background-color: orangered;
+        padding: 20px;
+        text-align: center;
+        font-size: 30px;
+        color: white;
+    }
+
+    .p1 {
+        grid-column: 1 / -1;
+    }
+
+    .p2 {
+        grid-area: 2 / 1 / 3 / 2;
+    }
+
+    .p3 {
+        grid-area: 2 / 2 / 3 / 3;
+    }
+
+    .p4 {
+        grid-area: 2 / 3 / 3 / 4;
+    }
+
+    .p5 {
+        grid-column: 4 / 5;
+        grid-row: 2 / span 2;
+    }
+
+    .p6 {
+        grid-column: 1 / span 3;
+    }
+
+    .p7 {
+        grid-column: 1 / -1;
+    } */
+    
+    /* 
+    // Method 2 : line name (using name for grid line)
+    .container {
+        width: 1000px;
+        margin: 30px auto;
+
+        display: grid;
+        grid-template-rows: [header-start] 100px [header-end box-start] 200px [box-end main-start] 400px [main-end footer-start] 100px [footer-end];
+        grid-template-columns: repeat(3, [col-start] 1fr [col-end]) 200px [grid-end];
+        grid-gap: 30px;
+    }
+
+    .p {
+        background-color: orangered;
+        padding: 20px;
+        text-align: center;
+        font-size: 30px;
+        color: white;
+    }
+
+    .p1 {
+        grid-column: col-start 1 / grid-end;
+    }
+
+    .p2 {
+        grid-area: box-start / col-start 1 / box-end / col-start 1;
+    }
+
+    .p3 {
+        grid-area: box-start / col-start 2 / box-end / col-end 2;
+    }
+
+    .p4 {
+        grid-area: box-start / col-start 3 / box-end / col-end 3;
+    }
+
+    .p5 {
+        grid-column: col-end 3 / grid-end;
+        grid-row: box-start / main-end;
+    }
+
+    .p6 {
+        grid-column: col-start 1 / col-end 3;
+    }
+
+    .p7 {
+        grid-column: col-start 1 / grid-end;
+    } */
+
+    /* 
+    // Method 3 : name grid area (using name for grid area) */
+    .container {
+        width: 1000px;
+        margin: 30px auto;
+
+        display: grid;
+        grid-template-rows: 100px 200px 400px 100px;
+        grid-template-columns: repeat(3, 1fr) 200px;
+        grid-gap: 30px;
+
+        grid-template-areas: "head head head head" "box1 box2 box3 side" "main main main side" "foot foot foot foot";
+    }
+
+    .p {
+        background-color: orangered;
+        padding: 20px;
+        text-align: center;
+        font-size: 30px;
+        color: white;
+    }
+
+    .p1 {
+        grid-area: head;
+    }
+
+    .p2 {
+        grid-area: box1;
+    }
+
+    .p3 {
+        grid-area: box2;
+    }
+
+    .p4 {
+        grid-area: box3;
+    }
+
+    .p5 {
+        grid-area: side;
+    }
+
+    .p6 {
+        grid-area: main;
+    }
+
+    .p7 {
+        grid-area: foot;
+    }
+</style>
+<body>
+    <div class="container">
+        <div class="p p1">p1</div>
+        <div class="p p2">p2</div>
+        <div class="p p3">p3</div>
+        <div class="p p4">p4</div>
+        <div class="p p5">p5</div>
+        <div class="p p6">p6</div>
+        <div class="p p7">p7</div>
+    </div>
+</body>
+</html>
